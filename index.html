@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autoservice Ruisch — APK & Onderhoud Purmerend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:        #006666;
+      --teal-dark:   #004d4d;
+      --teal-light:  #009999;
+      --accent:      #e8f0f0;
+      --sharp:       #c8ff00;
+      --ink:         #111111;
+      --smoke:       #f4f4f0;
+      --mid:         #555555;
+      --wire:        #cccccc;
+      --ff-head:     'Barlow Condensed', sans-serif;
+      --ff-body:     'Libre Baskerville', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: #fff;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── UTILITIES ─────────────────────────────── */
+    .container {
+      width: min(1200px, 92vw);
+      margin-inline: auto;
+    }
+
+    /* ── NAV ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--teal-dark);
+      border-bottom: 3px solid var(--sharp);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      padding-inline: clamp(1rem, 4vw, 3rem);
+    }
+
+    .nav-brand {
+      font-family: var(--ff-head);
+      font-weight: 900;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-brand span {
+      color: var(--sharp);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.8);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--sharp); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: #fff;
+      transition: all .3s;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 62px; left: 0; right: 0; background: var(--teal-dark); padding: 1.5rem 2rem; gap: 1.2rem; }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+    }
+
+    /* ── HERO ──────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: clamp(3rem, 8vw, 7rem);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('bg_Ruisch3.jpg') center center / cover no-repeat;
+      filter: brightness(.45) saturate(.8);
+      transform: scale(1.04);
+      animation: heroScale 12s ease-out forwards;
+    }
+
+    @keyframes heroScale {
+      from { transform: scale(1.06); filter: brightness(.3) saturate(.6); }
+      to   { transform: scale(1.00); filter: brightness(.45) saturate(.8); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,40,40,.9) 0%,
+        rgba(0,60,60,.4) 45%,
+        transparent 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(1200px, 92vw);
+      margin-inline: auto;
+      animation: heroFade .9s .3s both;
+    }
+
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: clamp(.75rem, 1.2vw, .9rem);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--sharp);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 2px;
+      background: var(--sharp);
+    }
+
+    .hero-headline {
+      font-family: var(--ff-head);
+      font-weight: 900;
+      font-size: clamp(3.2rem, 9vw, 8rem);
+      line-height: .95;
+      text-transform: uppercase;
+      color: #fff;
+      letter-spacing: -.01em;
+      max-width: 12ch;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--sharp);
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-family: var(--ff-body);
+      font-size: clamp(.95rem, 1.8vw, 1.15rem);
+      color: rgba(255,255,255,.72);
+      max-width: 46ch;
+      line-height: 1.6;
+    }
+
+    .hero-ctas {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-family: var(--ff-head);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      background: var(--sharp);
+      padding: .85rem 2.2rem;
+      text-decoration: none;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+      transition: background .2s, color .2s;
+    }
+    .btn-primary:hover {
+      background: #fff;
+      color: var(--teal-dark);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.5);
+      padding: .85rem 2.2rem;
+      text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover {
+      border-color: var(--sharp);
+      color: var(--sharp);
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 50%;
+      right: clamp(1.5rem, 5vw, 5rem);
+      transform: translateY(-50%);
+      z-index: 2;
+      opacity: 0;
+      animation: heroFade .9s .9s both;
+    }
+
+    .badge-circle {
+      width: clamp(100px, 12vw, 148px);
+      height: clamp(100px, 12vw, 148px);
+      border-radius: 50%;
+      border: 3px solid var(--sharp);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(0,60,60,.6);
+      backdrop-filter: blur(4px);
+      padding: 1rem;
+      animation: badgeSpin 20s linear infinite;
+    }
+
+    @keyframes badgeSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .badge-circle > * { animation: badgeCounterSpin 20s linear infinite; }
+
+    @keyframes badgeCounterSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+
+    .badge-number {
+      font-family: var(--ff-head);
+      font-weight: 900;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--sharp);
+      line-height: 1;
+    }
+
+    .badge-label {
+      font-family: var(--ff-head);
+      font-weight: 600;
+      font-size: clamp(.55rem, .9vw, .72rem);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-top: .2rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero-badge { display: none; }
+    }
+
+    /* ── DIENSTEN ──────────────────────────────── */
+    #diensten {
+      background: var(--smoke);
+      padding: clamp(4rem, 8vw, 8rem) 0;
+    }
+
+    .section-label {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--teal);
+      opacity: .3;
+      max-width: 60px;
+    }
+
+    .diensten-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .diensten-title {
+      font-family: var(--ff-head);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .diensten-title em {
+      color: var(--teal);
+      font-style: italic;
+    }
+
+    .diensten-intro {
+      max-width: 28ch;
+      font-size: .95rem;
+      color: var(--mid);
+      line-height: 1.65;
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .diensten-header { grid-template-columns: 1fr; }
+      .diensten-intro { text-align: left; }
+    }
+
+    .diensten-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 0;
+      border: 2px solid var(--teal);
+    }
+
+    @media (max-width: 768px) {
+      .diensten-grid { grid-template-columns: 1fr; }
+    }
+
+    .dienst-item {
+      padding: clamp(1.8rem, 4vw, 3rem);
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s, transform .5s;
+    }
+
+    .dienst-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dienst-item:not(:last-child) {
+      border-right: 2px solid var(--teal);
+    }
+
+    @media (max-width: 768px) {
+      .dienst-item:not(:last-child) { border-right: none; border-bottom: 2px solid var(--teal); }
+    }
+
+    .dienst-item:first-child {
+      background: var(--teal);
+    }
+
+    .dienst-number {
+      font-family: var(--ff-head);
+      font-weight: 900;
+      font-size: 5rem;
+      line-height: 1;
+      opacity: .12;
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      color: inherit;
+      pointer-events: none;
+    }
+
+    .dienst-item:first-child .dienst-number { color: #fff; opacity: .18; }
+
+    .dienst-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 1.2rem;
+    }
+
+    .dienst-name {
+      font-family: var(--ff-head);
+      font-weight: 800;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      margin-bottom: .8rem;
+      color: var(--ink);
+    }
+
+    .dienst-item:first-child .dienst-name { color: #fff; }
+
+    .dienst-desc {
+      font-size: .9rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    .dienst-item:first-child .dienst-desc {
+      color: rgba(255,255,255,.78);
+    }
+
+    .dienst-tags {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .tag {
+      font-family: var(--ff-head);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .25rem .65rem;
+      background: rgba(0,102,102,.1);
+      color: var(--teal-dark);
+      border: 1px solid rgba(0,102,102,.2);
+    }
+
+    .dienst-item:first-child .tag {
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      border-color: rgba(255,255,255,.3);
+    }
+
+    /* ── WAAROM RUISCH ─────────────────────────── */
+    #waarom {
+      background: #fff;
+      padding: clamp(4rem, 8vw, 8rem) 0;
+      overflow: hidden;
+    }
+
+    .waarom-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .waarom-inner { grid-template-columns: 1fr; }
+    }
+
+    .waarom-left { position: sticky; top: 100px; }
+
+    .waarom-title {
+      font-family: var(--ff-head);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 5.5vw, 5rem);
+      text-transform: uppercase;
+      line-height: .95;
+      color: var(--ink);
+    }
+
+    .waarom-title em {
+      display: block;
+      color: var(--teal);
+      font-style: italic;
+    }
+
+    .waarom-divider {
+      width: 60px;
+      height: 4px;
+      background: var(--sharp);
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .waarom-sub {
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.7;
+      max-width: 34ch;
+    }
+
+    .waarom-points {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .waarom-point {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--wire);
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity .5s, transform .5s;
+    }
+
+    .waarom-point:first-child { border-top: 1px solid var(--wire); }
+
+    .waarom-point.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .wp-num {
+      font-family: var(--ff-head);
+      font-weight: 900;
+      font-size: 2.5rem;
+      color: var(--teal);
+      line-height: 1;
+      opacity: .35;
+    }
+
+    .wp-body {}
+
+    .wp-heading {
+      font-family: var(--ff-head);
+      font-weight: 800;
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--ink);
+      margin-bottom: .4rem;
+    }
+
+    .wp-text {
+      font-size: .9rem;
+      color: var(--mid);
+      line-height: 1.65;
+    }
+
+    /* ── STRIP ─────────────────────────────────── */
+    .strip {
+      background: var(--teal);
+      padding: 1.6rem 0;
+      overflow: hidden;
+    }
+
+    .strip-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .strip-item {
+      font-family: var(--ff-head);
+      font-weight: 800;
+      font-size: clamp(.85rem, 1.5vw, 1.1rem);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+      padding: 0 2.5rem;
+    }
+
+    .strip-item span {
+      color: var(--sharp);
+      margin-right: 2.5rem;
+    }
+
+    /* ── CONTACT ───────────────────────────────── */
+    #contact {
+      background: var(--ink);
+      padding: clamp(4rem, 8vw, 8rem) 0;
+      color: #fff;
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(3rem, 6vw, 5rem);
+    }
+
+    @media (max-width: 768px) {
+      .contact-inner { grid-template-columns: 1fr; }
+    }
+
+    .contact-head .section-label { color: var(--sharp); }
+    .contact-head .section-label::after { background: var(--sharp); opacity: .4; }
+
+    .contact-title {
+      font-family: var(--ff-head);
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-title em {
+      color: var(--teal-light);
+      font-style: italic;
+    }
+
+    .contact-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .c-line {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: .8rem;
+      align-items: baseline;
+    }
+
+    .c-label {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--teal-light);
+      opacity: .7;
+    }
+
+    .c-value {
+      font-size: .95rem;
+      color: rgba(255,255,255,.85);
+      line-height: 1.5;
+    }
+
+    .c-value a {
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .c-value a:hover { color: var(--sharp); }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .3rem 1rem;
+      margin-top: .3rem;
+    }
+
+    .h-day {
+      font-family: var(--ff-head);
+      font-weight: 700;
+      font-size: .88rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+    }
+
+    .h-time {
+      font-size: .88rem;
+      color: rgba(255,255,255,.8);
+    }
+
+    .map-wrap {
+      border: 2px solid rgba(255,255,255,.1);
+      overflow: hidden;
+      height: clamp(280px, 40vw, 420px);
+      position: relative;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(.8) contrast(1.1);
+      transition: filter .3s;
+    }
+
+    .map-wrap:hover iframe { filter: grayscale(0) contrast(1); }
+
+    /* ── FOOTER ────────────────────────────────── */
+    footer {
+      background: #000;
+      padding: 2rem 0;
+      border-top: 3px solid var(--teal);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      font-family: var(--ff-head);
+      font-weight: 900;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #fff;
+    }
+
+    .footer-brand span { color: var(--sharp); }
+
+    .footer-copy {
+      font-size: .82rem;
+      color: rgba(255,255,255,.4);
+    }
+
+    .footer-copy a {
+      color: rgba(255,255,255,.4);
+      text-decoration: none;
+    }
+
+    .footer-copy a:hover { color: var(--teal-light); }
+
+    .footer-demo {
+      width: 100%;
+      text-align: center;
+      margin-top: .8rem;
+      font-family: var(--ff-head);
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.2);
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: .8rem;
+    }
+
+    /* ── SCROLL FADE OBSERVER ──────────────────── */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    [data-reveal].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">Autoservice <span>Ruisch</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#waarom">Over ons</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-badge">
+    <div class="badge-circle">
+      <span class="badge-number">APK</span>
+      <span class="badge-label">Alle merken<br>diesel & benzine</span>
+    </div>
+  </div>
+
+  <div class="hero-content container">
+    <p class="hero-eyebrow">Purmerend · Pascalstraat 28</p>
+    <h1 class="hero-headline">Snelle service,<br><em>geen gedoe.</em></h1>
+    <p class="hero-sub">APK-keuring en onderhoud van alle automerken in Purmerend. Eerlijk, snel en zonder verrassingen.</p>
+    <div class="hero-ctas">
+      <a href="tel:0299666881" class="btn-primary">Plan uw APK</a>
+      <a href="tel:0299666881" class="btn-outline">Bel 0299-666881</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section id="diensten">
+  <div class="container">
+    <div class="diensten-header">
+      <div>
+        <p class="section-label">Wat wij doen</p>
+        <h2 class="diensten-title">Onze <em>diensten</em></h2>
+      </div>
+      <p class="diensten-intro">Vakkundige service voor ieder voertuig — zonder omwegen, zonder verrassingen.</p>
+    </div>
+
+    <div class="diensten-grid">
+
+      <!-- APK -->
+      <div class="dienst-item">
+        <span class="dienst-number">01</span>
+        <svg class="dienst-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="20" stroke="rgba(255,255,255,.6)" stroke-width="2"/>
+          <path d="M14 22l5 5 11-11" stroke="#c8ff00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="dienst-name">APK-keuring</h3>
+        <p class="dienst-desc">Officiële APK-keuring voor alle automerken. Wij keuren diesel en benzine voertuigen tot 3.500 kg — inclusief campers en bestelwagens.</p>
+        <div class="dienst-tags">
+          <span class="tag">Alle merken</span>
+          <span class="tag">Diesel</span>
+          <span class="tag">Benzine</span>
+          <span class="tag">t/m 3.500 kg</span>
+          <span class="tag">Campers</span>
+          <span class="tag">Busjes</span>
+        </div>
+      </div>
+
+      <!-- ONDERHOUD -->
+      <div class="dienst-item">
+        <span class="dienst-number">02</span>
+        <svg class="dienst-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 6v4M22 34v4M6 22h4M34 22h4" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="22" cy="22" r="8" stroke="var(--teal)" stroke-width="2"/>
+          <circle cx="22" cy="22" r="2" fill="var(--teal)"/>
+        </svg>
+        <h3 class="dienst-name">Onderhoud</h3>
+        <p class="dienst-desc">Onderhoud op maat, afgestemd op uw rijstijl en kilometerstand. Altijd vooraf overleg over noodzakelijke reparaties — zodat u nooit voor verrassingen staat.</p>
+      </div>
+
+      <!-- DIAGNOSE -->
+      <div class="dienst-item">
+        <span class="dienst-number">03</span>
+        <svg class="dienst-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="10" width="32" height="22" rx="2" stroke="var(--teal)" stroke-width="2"/>
+          <path d="M12 28l4-8 4 6 4-10 4 8 4-4" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="dienst-name">Diagnose</h3>
+        <p class="dienst-desc">Met Delphi uitleesapparatuur lezen wij foutcodes en storingen snel en nauwkeurig uit. Direct inzicht in het probleem, zonder giswerk.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <div class="strip-item"><span>✦</span>APK-keuring</div>
+    <div class="strip-item"><span>✦</span>Alle merken</div>
+    <div class="strip-item"><span>✦</span>Geen afspraak nodig</div>
+    <div class="strip-item"><span>✦</span>Eerlijk advies</div>
+    <div class="strip-item"><span>✦</span>Diesel &amp; benzine</div>
+    <div class="strip-item"><span>✦</span>Delphi diagnose</div>
+    <div class="strip-item"><span>✦</span>Purmerend</div>
+    <div class="strip-item"><span>✦</span>APK-keuring</div>
+    <div class="strip-item"><span>✦</span>Alle merken</div>
+    <div class="strip-item"><span>✦</span>Geen afspraak nodig</div>
+    <div class="strip-item"><span>✦</span>Eerlijk advies</div>
+    <div class="strip-item"><span>✦</span>Diesel &amp; benzine</div>
+    <div class="strip-item"><span>✦</span>Delphi diagnose</div>
+    <div class="strip-item"><span>✦</span>Purmerend</div>
+  </div>
+</div>
+
+<!-- WAAROM RUISCH -->
+<section id="waarom">
+  <div class="container">
+    <div class="waarom-inner">
+
+      <div class="waarom-left" data-reveal>
+        <p class="section-label">Over ons</p>
+        <h2 class="waarom-title">Waarom<br><em>Ruisch?</em></h2>
+        <div class="waarom-divider"></div>
+        <p class="waarom-sub">Een garagebedrijf waar u gewoon terechtkunt — zonder omwegen, zonder wollig taalgebruik.</p>
+      </div>
+
+      <div class="waarom-points">
+
+        <div class="waarom-point">
+          <span class="wp-num">01</span>
+          <div class="wp-body">
+            <h3 class="wp-heading">Afspraak vooraf niet nodig</h3>
+            <p class="wp-text">U kunt gewoon langskomen. Wij kijken naar uw auto en geven direct duidelijkheid over wat er nodig is — geen wachttijden van weken.</p>
+          </div>
+        </div>
+
+        <div class="waarom-point">
+          <span class="wp-num">02</span>
+          <div class="wp-body">
+            <h3 class="wp-heading">Geen verrassingen</h3>
+            <p class="wp-text">Wij overleggen altijd vooraf over noodzakelijke reparaties. U beslist. Geen extra kosten achteraf, geen onaangename verrassingen op de rekening.</p>
+          </div>
+        </div>
+
+        <div class="waarom-point">
+          <span class="wp-num">03</span>
+          <div class="wp-body">
+            <h3 class="wp-heading">Alle merken, diesel en benzine</h3>
+            <p class="wp-text">Of u nu rijdt in een Volkswagen, Toyota, Ford of een Kia — wij kennen uw auto. Zowel diesel als benzine, en voertuigen tot 3.500 kg.</p>
+          </div>
+        </div>
+
+        <div class="waarom-point">
+          <span class="wp-num">04</span>
+          <div class="wp-body">
+            <h3 class="wp-heading">Snelle service, eerlijk advies</h3>
+            <p class="wp-text">Wij gaan voor snelle doorlooptijden en geven u altijd eerlijk advies. Wat nodig is, doen wij. Wat niet nodig is, zeggen wij ook gewoon.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+
+      <div class="contact-head" data-reveal>
+        <p class="section-label">Kom langs</p>
+        <h2 class="contact-title">Neem<br><em>contact</em><br>op</h2>
+
+        <div class="contact-lines" style="margin-top: 2.4rem;">
+          <div class="c-line">
+            <span class="c-label">Adres</span>
+            <span class="c-value">Pascalstraat 28<br>1446 TX Purmerend</span>
+          </div>
+          <div class="c-line">
+            <span class="c-label">Telefoon</span>
+            <span class="c-value"><a href="tel:0299666881">0299-666881</a></span>
+          </div>
+          <div class="c-line">
+            <span class="c-label">Mobiel</span>
+            <span class="c-value"><a href="tel:0654703825">06-54703825</a></span>
+          </div>
+          <div class="c-line">
+            <span class="c-label">E-mail</span>
+            <span class="c-value"><a href="mailto:autoservice-ruisch@planet.nl">autoservice-ruisch@planet.nl</a></span>
+          </div>
+          <div class="c-line">
+            <span class="c-label">Open</span>
+            <div class="c-value">
+              <div class="hours-grid">
+                <span class="h-day">Ma – Vr</span>
+                <span class="h-time">09:00 – 17:00 uur</span>
+                <span class="h-day">Za – Zo</span>
+                <span class="h-time">Gesloten</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-wrap" data-reveal>
+        <iframe
+          title="Locatie Autoservice Ruisch"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2432.504!2d4.9599!3d52.5095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c5ee3ca7c1d8a1%3A0x1!2sPascalstraat+28%2C+1446+TX+Purmerend!5e0!3m2!1snl!2snl!4v1700000000000"
+        ></iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Autoservice <span>Ruisch</span></span>
+      <span class="footer-copy">
+        &copy; 2025 Autoservice Ruisch &middot;
+        <a href="mailto:autoservice-ruisch@planet.nl">autoservice-ruisch@planet.nl</a>
+      </span>
+    </div>
+    <p class="footer-demo">
+      Dit is een gratis demo &mdash; Volledige website na akkoord beschikbaar.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Intersection observer — generic reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('[data-reveal], .dienst-item, .waarom-point').forEach(el => io.observe(el));
+
+  // Staggered delay for dienst items
+  document.querySelectorAll('.dienst-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.12}s`;
+  });
+
+  // Staggered delay for waarom points
+  document.querySelectorAll('.waarom-point').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+  });
+</script>
+</body>
+</html>
