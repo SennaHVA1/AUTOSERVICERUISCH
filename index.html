@@ -492,13 +492,15 @@
       align-items: start;
     }
 
+    .waarom-left { position: sticky; top: 100px; }
+
     @media (max-width: 768px) {
-      .waarom-inner { grid-template-columns: 1fr; }
+      #waarom { padding-top: 2.5rem; }
+      .waarom-inner { grid-template-columns: 1fr; gap: 1.5rem; }
       .waarom-left { position: static; top: auto; }
       .waarom-sub { max-width: 100%; }
+      .waarom-point { transform: none; }
     }
-
-    .waarom-left { position: sticky; top: 100px; }
 
     .waarom-title {
       font-family: var(--ff-head);
